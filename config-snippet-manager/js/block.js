@@ -96,16 +96,19 @@
         var label          = attributes.label;
         var collapseHeight = attributes.collapseHeight;
         var showOsToggle   = attributes.showOsToggle;
-        var blockProps     = useBlockProps.save();
+        var blockProps     = useBlockProps.save( { className: 'csm-block csm-lang-' + language } );
         var lineCount      = ( code || '' ).split( '\n' ).length;
         var needsCollapse  = lineCount > collapseHeight;
         var ext            = EXTENSION_MAP[ language ] || '.txt';
-        var safeName       = ( label || 'snippet' ).replace( /[^a-z0-9_.-]/gi, '-' ).toLowerCase();
+        var safeName       = ( label || 'snippet' )
+            .replace( /[^a-z0-9_.-]/gi, '-' )
+            .replace( /\.[a-z0-9]+$/i, '' )
+            .toLowerCase()
+            || 'snippet';
         var filename       = safeName + ext;
 
         return el( 'div',
             Object.assign( {}, blockProps, {
-                className:             'csm-block csm-lang-' + language,
                 'data-collapse-height': String( collapseHeight ),
                 'data-show-os-toggle':  showOsToggle ? 'true' : 'false',
                 'data-filename':        filename,
