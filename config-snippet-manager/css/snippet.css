@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=DM+Sans:wght@400;500&family=Inter:wght@400;500&display=swap');
 
 /* ── Design tokens (scoped to block) ───────────────── */
 .csm-block {
@@ -16,7 +16,6 @@
     background:    var(--csm-surface);
     border:        1px solid var(--csm-border);
     border-radius: 6px;
-    overflow:      hidden;
     margin:        1.5rem 0;
 }
 
@@ -195,8 +194,11 @@
     transition:  background 0.15s;
 }
 
-.csm-expand-btn:hover {
+.csm-expand-btn:hover,
+.csm-expand-btn:focus-visible {
     background: var(--csm-border);
+    outline:    2px solid var(--csm-amber);
+    outline-offset: -2px;
 }
 
 /* ── Mobile ─────────────────────────────────────────── */
