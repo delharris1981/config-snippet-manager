@@ -1,6 +1,9 @@
 ( function () {
     'use strict';
 
+    var LINUX   = [ '/etc/', '/usr/', '/var/', '/home/', '/opt/', '/srv/' ];
+    var WINDOWS = [ 'C:\\etc\\', 'C:\\usr\\', 'C:\\var\\', 'C:\\Users\\', 'C:\\opt\\', 'C:\\srv\\' ];
+
     document.addEventListener( 'DOMContentLoaded', function () {
         if ( window.Prism ) {
             window.Prism.highlightAll();
@@ -21,30 +24,31 @@
 
         // Capture raw text after Prism has highlighted (textContent strips HTML tags)
         var originalCode = codeEl ? codeEl.textContent : '';
+        var state        = { isWindows: false };
 
         initCollapse( wrapper, codeEl, expandBtn, collapseHeight );
         initCopy( copyBtn, codeEl );
         initDownload( downloadBtn, codeEl, filename );
-        initComments( commentsBtn, codeEl, originalCode );
-        initOsToggle( osBtn, codeEl );
+        initComments( commentsBtn, codeEl, originalCode, state );
+        initOsToggle( osBtn, codeEl, state );
     }
 
     function initCollapse( wrapper, codeEl, expandBtn, collapseHeight ) {
-        if ( ! wrapper || ! expandBtn ) { return; }
+        if ( ! wrapper || ! expandBtn || ! codeEl ) { return; }
 
-        var lineHeight   = parseFloat( window.getComputedStyle( codeEl ).lineHeight ) || 26;
-        var collapsedPx  = ( collapseHeight * lineHeight ) + 32; // 32px = top+bottom padding
-        var expandedPx   = wrapper.scrollHeight;
+        var lineHeight  = parseFloat( window.getComputedStyle( codeEl ).lineHeight ) || 26;
+        var collapsedPx = ( collapseHeight * lineHeight ) + 32;
 
         wrapper.style.setProperty( '--csm-max-height', collapsedPx + 'px' );
-        wrapper.style.setProperty( '--csm-max-height-expanded', expandedPx + 'px' );
         wrapper.style.maxHeight = wrapper.classList.contains( 'is-collapsed' )
             ? collapsedPx + 'px'
-            : expandedPx + 'px';
+            : wrapper.scrollHeight + 'px';
 
         expandBtn.addEventListener( 'click', function () {
             var isCollapsed = wrapper.classList.toggle( 'is-collapsed' );
-            wrapper.style.maxHeight = isCollapsed ? collapsedPx + 'px' : expandedPx + 'px';
+            wrapper.style.maxHeight = isCollapsed
+                ? collapsedPx + 'px'
+                : wrapper.scrollHeight + 'px';
             expandBtn.textContent = isCollapsed ? 'Show more \u25bc' : 'Show less \u25b2';
         } );
     }
@@ -71,11 +75,11 @@
             a.href     = url;
             a.download = filename;
             a.click();
-            URL.revokeObjectURL( url );
+            setTimeout( function () { URL.revokeObjectURL( url ); }, 100 );
         } );
     }
 
-    function initComments( commentsBtn, codeEl, originalCode ) {
+    function initComments( commentsBtn, codeEl, originalCode, state ) {
         if ( ! commentsBtn || ! codeEl ) { return; }
         var commentsHidden = false;
 
@@ -89,6 +93,9 @@
                     .join( '\n' );
             } else {
                 codeEl.textContent = originalCode;
+                if ( state.isWindows ) {
+                    replaceTextNodes( codeEl, LINUX, WINDOWS );
+                }
             }
 
             if ( window.Prism ) { window.Prism.highlightElement( codeEl ); }
@@ -96,18 +103,15 @@
         } );
     }
 
-    function initOsToggle( osBtn, codeEl ) {
+    function initOsToggle( osBtn, codeEl, state ) {
         if ( ! osBtn || ! codeEl ) { return; }
 
-        var LINUX   = [ '/etc/', '/usr/', '/var/', '/home/', '/opt/', '/srv/' ];
-        var WINDOWS = [ 'C:\\etc\\', 'C:\\usr\\', 'C:\\var\\', 'C:\\Users\\', 'C:\\opt\\', 'C:\\srv\\' ];
-        var label   = osBtn.querySelector( '.csm-os-label' );
-        var isWindows = false;
+        var label = osBtn.querySelector( '.csm-os-label' );
 
         osBtn.addEventListener( 'click', function () {
-            isWindows = ! isWindows;
-            replaceTextNodes( codeEl, isWindows ? LINUX : WINDOWS, isWindows ? WINDOWS : LINUX );
-            if ( label ) { label.textContent = isWindows ? 'Windows' : 'Linux'; }
+            state.isWindows = ! state.isWindows;
+            replaceTextNodes( codeEl, state.isWindows ? LINUX : WINDOWS, state.isWindows ? WINDOWS : LINUX );
+            if ( label ) { label.textContent = state.isWindows ? 'Windows' : 'Linux'; }
         } );
     }
 

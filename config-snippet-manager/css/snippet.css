@@ -96,6 +96,10 @@
     transition: max-height 0.35s ease;
 }
 
+.csm-code-wrapper.is-collapsed {
+    max-height: var(--csm-max-height, 390px);
+}
+
 /* Override Prism default styles */
 .csm-code-wrapper pre[class*="language-"],
 .csm-code-wrapper pre {
