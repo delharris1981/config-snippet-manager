@@ -93,12 +93,7 @@
 /* ── Code wrapper ───────────────────────────────────── */
 .csm-code-wrapper {
     overflow:   hidden;
-    max-height: 9999px;
     transition: max-height 0.35s ease;
-}
-
-.csm-code-wrapper.is-collapsed {
-    max-height: var(--csm-max-height, 390px);
 }
 
 /* Override Prism default styles */
