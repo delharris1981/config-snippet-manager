@@ -1,0 +1,26 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "csm/config-snippet",
+    "version": "1.0.0",
+    "title": "Config Snippet",
+    "category": "text",
+    "icon": "editor-code",
+    "description": "Syntax-highlighted configuration snippet with copy, download, collapse, and toggle features.",
+    "keywords": ["code", "snippet", "config", "nginx", "docker", "yaml"],
+    "textdomain": "config-snippet-manager",
+    "editorScript": "file:./js/block.js",
+    "viewScript":   ["file:./assets/prism.js", "file:./js/frontend.js"],
+    "style":        "file:./css/snippet.css",
+    "attributes": {
+        "code":          { "type": "string",  "default": "" },
+        "language":      { "type": "string",  "default": "bash" },
+        "label":         { "type": "string",  "default": "" },
+        "collapseHeight":{ "type": "number",  "default": 15 },
+        "showOsToggle":  { "type": "boolean", "default": false }
+    },
+    "supports": {
+        "html": false,
+        "align": ["wide", "full"]
+    }
+}
