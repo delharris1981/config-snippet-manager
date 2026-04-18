@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ── Design tokens (scoped to block) ───────────────── */
+.csm-block {
+    --csm-bg:          #1a1a1a;
+    --csm-surface:     #232323;
+    --csm-border:      #2e2e2e;
+    --csm-amber:       #f59e0b;
+    --csm-amber-hover: #fbbf24;
+    --csm-text:        #e8e2d9;
+    --csm-muted:       #8a8070;
+}
+
+/* ── Block wrapper ─────────────────────────────────── */
+.csm-block {
+    background:    var(--csm-surface);
+    border:        1px solid var(--csm-border);
+    border-radius: 6px;
+    overflow:      hidden;
+    margin:        1.5rem 0;
+}
+
+/* ── Header ────────────────────────────────────────── */
+.csm-header {
+    display:         flex;
+    align-items:     center;
+    justify-content: space-between;
+    padding:         10px 14px;
+    border-bottom:   1px solid var(--csm-border);
+    background:      var(--csm-bg);
+    gap:             10px;
+    flex-wrap:       wrap;
+}
+
+.csm-header-left {
+    display:     flex;
+    align-items: center;
+    gap:         8px;
+    min-width:   0;
+}
+
+.csm-label {
+    color:         var(--csm-text);
+    font-family:   'DM Sans', sans-serif;
+    font-size:     14px;
+    font-weight:   500;
+    white-space:   nowrap;
+    overflow:      hidden;
+    text-overflow: ellipsis;
+}
+
+.csm-badge {
+    background:     transparent;
+    color:          var(--csm-amber);
+    border:         1px solid var(--csm-amber);
+    border-radius:  3px;
+    padding:        1px 6px;
+    font-size:      11px;
+    font-family:    'Inter', sans-serif;
+    text-transform: lowercase;
+    white-space:    nowrap;
+    flex-shrink:    0;
+}
+
+/* ── Action buttons ─────────────────────────────────── */
+.csm-actions {
+    display:     flex;
+    align-items: center;
+    gap:         6px;
+    flex-shrink: 0;
+}
+
+.csm-btn {
+    background:    transparent;
+    color:         var(--csm-amber);
+    border:        1px solid var(--csm-amber);
+    border-radius: 4px;
+    padding:       4px 10px;
+    font-size:     12px;
+    font-family:   'Inter', sans-serif;
+    cursor:        pointer;
+    transition:    background 0.15s, color 0.15s;
+    white-space:   nowrap;
+    line-height:   1.4;
+}
+
+.csm-btn:hover,
+.csm-btn:focus-visible {
+    background: var(--csm-amber);
+    color:      var(--csm-bg);
+    outline:    none;
+}
+
+/* ── Code wrapper ───────────────────────────────────── */
+.csm-code-wrapper {
+    overflow:   hidden;
+    max-height: 9999px;
+    transition: max-height 0.35s ease;
+}
+
+.csm-code-wrapper.is-collapsed {
+    max-height: var(--csm-max-height, 390px);
+}
+
+/* Override Prism default styles */
+.csm-code-wrapper pre[class*="language-"],
+.csm-code-wrapper pre {
+    margin:        0 !important;
+    padding:       16px !important;
+    background:    var(--csm-surface) !important;
+    border:        none !important;
+    border-radius: 0 !important;
+    overflow-x:    auto;
+    box-shadow:    none !important;
+}
+
+.csm-code-wrapper code[class*="language-"],
+.csm-code-wrapper code {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace !important;
+    font-size:   13.5px !important;
+    line-height: 1.65 !important;
+    color:       var(--csm-text) !important;
+    background:  none !important;
+    text-shadow: none !important;
+    display:     block;
+    white-space: pre;
+}
+
+/* ── Prism token colours ────────────────────────────── */
+.csm-block .token.comment,
+.csm-block .token.prolog,
+.csm-block .token.doctype,
+.csm-block .token.cdata {
+    color:      var(--csm-muted);
+    font-style: italic;
+}
+
+.csm-block .token.keyword,
+.csm-block .token.selector,
+.csm-block .token.important,
+.csm-block .token.atrule {
+    color: var(--csm-amber);
+}
+
+.csm-block .token.string,
+.csm-block .token.attr-value,
+.csm-block .token.char,
+.csm-block .token.builtin,
+.csm-block .token.inserted {
+    color: var(--csm-amber-hover);
+}
+
+.csm-block .token.number,
+.csm-block .token.boolean,
+.csm-block .token.constant,
+.csm-block .token.symbol {
+    color: #a3e635;
+}
+
+.csm-block .token.property,
+.csm-block .token.tag,
+.csm-block .token.attr-name,
+.csm-block .token.function {
+    color: var(--csm-amber);
+}
+
+.csm-block .token.operator,
+.csm-block .token.entity,
+.csm-block .token.url,
+.csm-block .token.variable {
+    color: var(--csm-text);
+}
+
+.csm-block .token.regex {
+    color: var(--csm-amber-hover);
+}
+
+.csm-block .token.deleted {
+    color: #f87171;
+}
+
+/* ── Expand/collapse button ─────────────────────────── */
+.csm-expand-btn {
+    display:     block;
+    width:       100%;
+    background:  var(--csm-bg);
+    color:       var(--csm-amber);
+    border:      none;
+    border-top:  1px solid var(--csm-border);
+    padding:     8px;
+    font-size:   12px;
+    font-family: 'Inter', sans-serif;
+    cursor:      pointer;
+    text-align:  center;
+    transition:  background 0.15s;
+}
+
+.csm-expand-btn:hover {
+    background: var(--csm-border);
+}
+
+/* ── Mobile ─────────────────────────────────────────── */
+@media ( max-width: 600px ) {
+    .csm-actions {
+        gap: 4px;
+    }
+    .csm-btn {
+        padding: 3px 7px;
+        font-size: 11px;
+    }
+}
