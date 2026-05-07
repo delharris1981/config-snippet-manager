@@ -89,7 +89,7 @@
             if ( commentsHidden ) {
                 codeEl.textContent = originalCode
                     .split( '\n' )
-                    .filter( function ( line ) { return ! /^\s*#/.test( line ); } )
+                    .filter( function ( line ) { return ! /^\s*[#;]/.test( line ); } )
                     .join( '\n' );
             } else {
                 codeEl.textContent = originalCode;
